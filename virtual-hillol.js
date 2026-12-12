@@ -18,59 +18,6 @@
   const reset=panel.querySelector("#vh-reset");
   const active=panel.querySelector("#vh-mode");
   const API_BASE="https://virtual-hillol-api-xi.vercel.app";
-  const teaser=document.getElementById("vh-teaser");
-  const teaserDismiss=document.getElementById("vh-teaser-dismiss");
-  const teaserStart=document.getElementById("vh-teaser-start");
-  // The portrait launcher keeps the same circular appearance throughout the page.
-  const TEASER_DELAY_MS=8000;
-  const TEASER_SESSION_KEY="virtual-hillol-greeting-seen-v3";
-  let teaserHandled=false;
-  let teaserTimer=null;
-  let teaserElapsedVisibleMs=0;
-  let teaserStartedAt=0;
-  function hasSeenTeaser(){
-    if(teaserHandled)return true;
-    try{return sessionStorage.getItem(TEASER_SESSION_KEY)==="1";}
-    catch(_){return false;}
-  }
-  function pauseTeaser(){
-    if(teaserTimer===null)return;
-    clearTimeout(teaserTimer);
-    teaserTimer=null;
-    teaserElapsedVisibleMs=Math.min(TEASER_DELAY_MS,
-      teaserElapsedVisibleMs+Math.max(0,Date.now()-teaserStartedAt));
-  }
-  function hideTeaser(){
-    pauseTeaser();
-    if(teaser)teaser.hidden=true;
-    teaserHandled=true;
-    try{sessionStorage.setItem(TEASER_SESSION_KEY,"1");}catch(_){}
-  }
-  function scheduleTeaser(){
-    if(!teaser||hasSeenTeaser()||opened||teaserTimer!==null||
-       document.hidden)return;
-    teaserStartedAt=Date.now();
-    teaserTimer=setTimeout(()=>{
-      teaserTimer=null;
-      teaserElapsedVisibleMs=TEASER_DELAY_MS;
-      if(opened||hasSeenTeaser()||document.hidden)return;
-      // Do not interrupt visitors while an experience or portrait dialog is open.
-      if(document.querySelector('dialog[open], [role="dialog"]:not([hidden])')){
-        teaserElapsedVisibleMs=TEASER_DELAY_MS-3000;
-        scheduleTeaser();
-        return;
-      }
-      teaser.hidden=false;
-      teaserHandled=true;
-      try{sessionStorage.setItem(TEASER_SESSION_KEY,"1");}catch(_){}
-    },Math.max(0,TEASER_DELAY_MS-teaserElapsedVisibleMs));
-  }
-  // Count time spent actively viewing the page. Returning to a background
-  // tab must not silently cancel the one-time invitation.
-  document.addEventListener("visibilitychange",()=>{
-    if(document.hidden)pauseTeaser();
-    else scheduleTeaser();
-  });
   let kb=null,opened=false,chatCount=0,lastFocus=null;
   let liveReady=false,conversation=[],checking=false,conversationGeneration=0;
   async function checkAI(){
@@ -243,8 +190,15 @@
   function roleAnswer(id){
     const role=kb.experience.find(item=>item.id===id);
     if(!role)return {text:FALLBACK};
-    const tasks=role.work.slice(0,5).map(task=>"- "+task).join("\n");
-    return {text:role.summary+"\n\n"+tasks,sources:[role.company+" · "+role.title]};
+    const details={
+      rwe:"I work with architects and operations teams to map interfaces, data flows and support responsibilities. I maintain runbooks in Confluence and follow up on open questions in Jira.",
+      vaillant:"I worked with process owners and architects to clarify handovers between teams and check the process models against IT4IT.",
+      eon:"I investigated permissions, broken links and missing metadata. I tracked defects in Jira and helped users test changes before release.",
+      tke:"When a figure looked wrong, I used Spark SQL to trace it back to the sensor data, tracked the issue in Jira and verified the fix.",
+      hrc:"I coordinated vendor work, user acceptance testing and preparation for release. I also used Oracle SQL to investigate billing disputes and reconcile invoices.",
+      yes:"I prepared devices for new colleagues, resolved network and VPN issues and coordinated repairs with vendors."
+    };
+    return {text:[role.summary,details[id]].filter(Boolean).join("\n\n"),sources:[role.company+" · "+role.title]};
   }
   function skillAnswer(ids){
     const ss=ids.map(id=>kb.skills.find(x=>x.id===id)).filter(Boolean);
@@ -254,13 +208,14 @@
   }
   function overview(){
     return {text:"I have "+kb.identity.yearsCombinedExperience+
-      "\n\nAt HRC Technologies, I coordinated billing system changes with users and vendors. At RWE Renewables, I document how IT and OT systems connect and who supports them.",sources:["Professional experience"]};
+      "\n\nToday I work in IT/OT Operations Enablement at RWE Renewables. I document which systems depend on one another and which teams support them. Earlier, at HRC Technologies, I coordinated two telecom billing projects with users and vendors.",sources:["Professional experience"]};
   }
   // Answer contact and recruitment questions locally even while live chat is online.
   function profileReply(q){
-    const hiring=/\b(job (description|offer|match|posting|opening|opportunity)|vacancy|why hire|hire (you|hillol)|hiring|recruit(er|ing)?|notice period|earliest start|stellenangebot|jobsuche)\b/i;
-    const availability=/\b(open to|looking for|available for|considering)\b.{0,30}\b(work|hire|jobs?|roles?|positions?|offers?|opportunit(?:y|ies))\b/i;
-    if(hiring.test(q)||availability.test(q)||/\b(available to start|fit (this|our|the) (role|job|position)|job fit)\b/i.test(q)){
+    const hiring=/\b(job (description|offers?|match|posting|openings?|opportunit(?:y|ies)|search)|vacanc(?:y|ies)|why hire|hire (you|hillol)|hiring|recruit(er|ing|ment)?|notice period|earliest start|stellenangebote?|jobsuche|auf jobsuche|neue stelle)\b/i;
+    const availability=/\b(open (to|for)|looking for|available for|consider(?:ing)?|seeking|accept(?:ing)?|interested in|applying for|in the market for)\b.{0,42}\b(work|hire|employment|jobs?|roles?|positions?|offers?|opportunit(?:y|ies)|freelance|contracts?)\b/i;
+    const approach=/\b(available to start|fit (this|our|the) (role|job|position)|job fit|join (us|our (company|team))|we have (an? )?(opening|position|role)|your availability|are (you|hillol) (currently )?available(?=\W*$))\b/i;
+    if(hiring.test(q)||availability.test(q)||approach.test(q)){
       return "I'm focused on my current work and I'm not considering new roles.";
     }
     if(/\b(visa|residence permit|work permit|work authori[sz]ation|right to work|immigration|sponsorship|work eligibility|salary|relocation|aufenthaltstitel|arbeitserlaubnis)\b/i.test(q)){
@@ -293,10 +248,10 @@
     }
     if(/\b(it support|it operations|helpdesk|service desk|tickets?|end user)\b/i.test(q))return skillAnswer(["it-support"]);
     if(/\b(ml|ai|artificial intelligence|genai|llm|saas|hiredraft|project|github|portfolio|built|build)\b/i.test(q)){
-      if(/\b(ml|ai|genai|llm|saas|hiredraft)\b/i.test(q))return {text:"My main independent AI application project is HireDraftAI, a SaaS product for CV and cover letter generation. I've directed its product workflows and worked on LLM integrations, prompt design, testing, validation, deployment and maintenance with extensive assistance from Codex and Claude.\n\nThat is applied AI project experience, not years of employment as an AI engineer. I also have projects in 3D visualization, energy data and analytics.",sources:["AI profile update","Portfolio projects"]};
+      if(/\b(ml|ai|genai|llm|saas|hiredraft)\b/i.test(q))return {text:"I run HireDraftAI, an independent product for preparing CVs and cover letters. I designed the workflow, integrated language models and tested how the product handles user edits and generated text. I used Codex and Claude to help with development and maintenance.",sources:["HireDraftAI case study"]};
       return {text:"My public portfolio includes OpsLens (synthetic IT service desk analytics), Germany Power Pulse (energy data), Auto Pulse (automotive analytics), BahnPulse (historical railway reliability), HireDraftAI (AI-assisted career documents), Cosmic Atlas (3D visualization) and an interactive AI history timeline.\n\nYou can open these projects on my portfolio and ask me about the technologies behind each.",sources:["Portfolio projects"]};
     }
-    if(/\b(education|bachelor|master|degree|university|zab|study|studies)\b/i.test(q))return {text:"I completed my B.Sc. in Computer Science and Engineering at American International University-Bangladesh in 2015. ZAB has assessed it as comparable to a German bachelor's degree.\n\nI'm also studying for an M.Sc. in Data Science at TU Dortmund University. The master's is still ongoing; I haven't completed it yet.",sources:["CV","ZAB comparability noted in profile"]};
+    if(/\b(education|bachelor|master|degree|university|zab|study|studies)\b/i.test(q))return {text:"I earned a B.Sc. in Computer Science and Engineering from American International University-Bangladesh in 2015. ZAB assessed it as comparable to a German bachelor’s degree. I’m currently studying for an M.Sc. in Data Science at TU Dortmund University.",sources:["Education and certifications"]};
     if(/\b(certifi|qualification|rhce|rhsca|red hat|itil|azure exam)\b/i.test(q))return {text:"I hold Red Hat Certified System Administrator (RHCSA), the Google Data Analytics Professional Certificate, and the Wharton/University of Pennsylvania Business Analytics Specialization.\n\nI've also studied ITIL v4 and Microsoft Azure Fundamentals preparation material, but I'm not representing those courses as passed professional certification exams.",sources:["CV","Master profile"]};
     if(/\b(german|english|languages?|bangla|hindi)\b/i.test(q))return {text:"I work in English. Bangla is my native language, I speak Hindi fluently and my German is at an elementary level.",sources:["Languages"]};
     if(/\b(hello|hi|hey|good morning|good evening)\b/i.test(q))return {text:"Hello! Ask me about business applications, IT service management or a project like OpsLens."};
@@ -364,7 +319,6 @@
   }
   function autoResize(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,138)+"px";}
   function open(){
-    hideTeaser();
     if(opened)return;lastFocus=document.activeElement;opened=true;
     panel.hidden=false;launcher.setAttribute("aria-expanded","true");
     document.body.classList.add("vh-chat-open");
@@ -378,13 +332,7 @@
     if(lastFocus?.isConnected)lastFocus.focus();
     else launcher.focus();
   }
-  if(teaser&&teaserDismiss&&teaserStart){
-    teaserDismiss.addEventListener("click",hideTeaser);
-    teaserStart.addEventListener("click",open);
-    scheduleTeaser();
-  }
   launcher.addEventListener("click",()=>opened?close():open());
-  document.querySelectorAll("[data-vh-open]").forEach(b=>b.addEventListener("click",open));
   closeButton.addEventListener("click",close);
   document.addEventListener("keydown",e=>{
     if(!opened)return;

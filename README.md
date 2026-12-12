@@ -6,7 +6,7 @@ My work in business applications and IT service management, from telecom billing
 
 ## Explore the site
 
-The homepage leads with an OpsLens preview and links to the matching experience entries. The project section features OpsLens, Germany Power Pulse and HireDraftAI. Visitors can reveal four more projects or use a category filter to see every match.
+The homepage introduces my work in business applications and IT service management. Each area of expertise links to a role in my professional history. The project section features OpsLens, Germany Power Pulse and HireDraftAI. Visitors can reveal four more projects or use a category filter to see every match.
 
 **Technical case studies**
 
@@ -24,8 +24,8 @@ Germany Power Pulse, Auto Pulse, OpsLens, HireDraftAI, BahnPulse, Cosmic Atlas a
 - `index.html` and `design.css`: Single-page main portfolio and interactive project filters.
 - `case-study.css` and `projects/*/index.html`: Dedicated accessible, source-grounded technical case studies.
 - `assets/previews/`: Locally hosted screenshots from publicly accessible project pages. The OpsLens screenshot comes from its published repository documentation.
-- `assets/portrait.webp`: Portrait used in the header and enlarged-image dialog.
-- `virtual-hillol.js` and `data/virtual-hillol-knowledge.json`: Portfolio chat and reviewed public information about my work and projects.
+- `assets/portrait.webp`: Portrait used in the introduction, enlarged view and chat header.
+- `virtual-hillol.js` and `data/virtual-hillol-knowledge.json`: Visitor-initiated portfolio chat and reviewed public information about my work and projects.
 - `experience-explorer.js`: Interactive, sanitized HRC work walkthrough.
 - `scripts/capture-project-previews.cjs`: Reproducible screenshot and social-card generation.
 - `share-card.html` and `assets/social/portfolio-share.jpg`: Social sharing preview built from the approved portrait and authored positioning.
