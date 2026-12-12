@@ -495,6 +495,11 @@ const problems=[];
           }));
           assert.ok(metrics.scrollWidth <= metrics.width+8,
             'Horizontal overflow at '+width+'px on '+path+': '+JSON.stringify(metrics));
+          if(path && width<=430){
+            const name=await probe.locator('.page-header .brand').boundingBox();
+            const nav=await probe.locator('.page-header .header-links').boundingBox();
+            assert.ok(name && nav && nav.y>=name.y+name.height,'Small screens keep case study navigation below the name');
+          }
           if(width===901 && !path){
             const actions=probe.locator('[aria-labelledby="p-power"] .project-links a');
             const rows=await actions.evaluateAll(links=>new Set(links.map(el=>el.getBoundingClientRect().top)).size);
