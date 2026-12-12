@@ -221,17 +221,26 @@ const problems=[];
       ]);
       assert.ok(await headings.evaluateAll(items=>items.every(heading=>{
         const style=getComputedStyle(heading);
-        const expected=heading.id==='experience-heading'?'rgb(245, 245, 247)':'rgb(29, 29, 31)';
+        const expected='rgb(16, 44, 64)';
         return style.color===expected && style.backgroundImage==='none' && !heading.querySelector('em');
       })),'Headings have solid colors for their surfaces');
-      assert.equal(await page.locator('#experience').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(20, 21, 25)');
+      assert.equal(await page.locator('#experience').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 247)');
       assert.equal(await page.locator('#experience .timeline').evaluate(el=>getComputedStyle(el,'::after').content),'none',
         'Reduced motion preserves the static timeline without a moving marker');
       await page.locator('#project-grid').scrollIntoViewIfNeeded();
       const launcherSize=await launch.boundingBox();
       assert.ok(launcherSize && launcherSize.width>=44 && launcherSize.height>=44,'Accessible chat target');
       assert.match(await launch.getAttribute('aria-label'),/Virtual Hillol/);
-      assert.equal(await launch.locator('span').isVisible(),size.name==='desktop');
+      assert.equal(await launch.locator('.assistant-label').isVisible(),true,'Label the AI assistant explicitly');
+      assert.equal(await page.locator('#contact #vh-launcher').count(),1,'Chat is an optional contact method');
+      assert.equal(await page.locator('.site-header #vh-launcher').count(),0);
+      assert.equal(await page.locator('.employer-list a').count(),6);
+      assert.ok(await page.locator('.employer-list a').evaluateAll(links=>links.every(a=>{
+        const logo=a.querySelector('img');
+        return logo.complete && logo.naturalWidth>0 && logo.getBoundingClientRect().width>0 &&
+          document.querySelector(a.hash)?.closest('.timeline') && a.getBoundingClientRect().height>=44;
+      })),'All six employer wordmarks link to positions and have a usable target');
+      assert.match(await page.locator('#role-hrc').innerText(),/Promoted from IT & Billing Administrator/i);
       assert.equal(await page.locator('.vh-head .vh-brand-photo').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px',
         'Chat header portrait has no white border ring');
 
@@ -257,6 +266,9 @@ const problems=[];
         assert.equal(await visit.locator('a[href="../../#work"]').count()>=1,true);
         assert.equal(await visit.locator('a[href="../../#contact"]').count()>=1,true);
         assert.equal(await visit.locator('a[href^="tel:"]').count(),0);
+        const screenshot=visit.locator('.case-hero figure img');
+        await screenshot.evaluate(img=>img.decode());
+        assert.ok(await screenshot.isVisible(),'Each case study opens with a real, loaded product screenshot');
         await visit.close();
       }
       for(const asset of ['opslens.png','opslens-hero.webp','power-pulse.jpg','auto-pulse.jpg','hiredraftai.jpg','bahnpulse.jpg','cosmic-atlas.jpg','ai-history.jpg']){
@@ -422,7 +434,7 @@ const problems=[];
       await context.close();
     }
     // Screen-width coverage outside the detailed desktop/390px interaction scenarios.
-    for(const width of [320,360,430,620,768,901,961,1180]){
+    for(const width of [320,360,430,620,768,901,921,961,1180]){
       const probe=await browser.newPage({viewport:{width,height:width===320?568:840},reducedMotion:'reduce'});
       try{
         for(const path of ['','projects/opslens/','projects/germany-power-pulse/','projects/hiredraftai/']){
@@ -439,10 +451,10 @@ const problems=[];
             assert.ok(name && nav && nav.y>=name.y+name.height,'Small screens keep case study navigation below the name');
           }
           if(!path){
-            const header=await probe.locator('.site-header').boundingBox();
+            const contact=await probe.locator('#contact').boundingBox();
             const chat=await probe.locator('#vh-launcher').boundingBox();
-            assert.ok(chat && chat.y>=header.y && chat.y+chat.height<=header.y+header.height,
-              'Chat stays in the navigation and never floats over page content at '+width+'px');
+            assert.ok(chat && chat.y>=contact.y && chat.y+chat.height<=contact.y+contact.height,
+              'Chat stays inside Contact without covering page content at '+width+'px');
             assert.ok(chat.width>=44 && chat.height>=44);
           }
           if(width===901 && !path){

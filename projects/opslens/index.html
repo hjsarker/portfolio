@@ -6,7 +6,7 @@
 <title>OpsLens Case Study | Hillol Sarker Jogesh</title>
   <meta name="description" content="How I used SQL and 3,200 simulated service desk incidents to reconstruct historical backlogs and investigate missed service targets.">
 <link rel="canonical" href="https://hillol.de/projects/opslens/">
-<link rel="stylesheet" href="../../case-study.css?v=20261212-profile">
+<link rel="stylesheet" href="../../case-study.css?v=20261212-coast">
 <meta property="og:type" content="article"><meta property="og:title" content="OpsLens | Technical case study">
 <meta property="og:description" content="Incident analytics, SQL reporting, SLA calendars and data-quality testing explained.">
 <meta property="og:url" content="https://hillol.de/projects/opslens/">
@@ -16,23 +16,27 @@
 <a class="skip-link" href="#case-main">Skip to article</a>
 <header class="page-header"><div class="wrap"><a href="../../" class="brand">hillol<span>.de</span></a><nav class="header-links" aria-label="Page navigation"><a href="../../#work">All projects</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a></nav></div></header>
 <section class="case-hero" aria-labelledby="case-title"><div class="wrap">
-<p class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../../#work">Projects</a> / OpsLens</p>
-<p class="eyebrow">IT service management · Incident reporting</p>
-<h1 id="case-title">OpsLens</h1>
-<p class="hero-intro">A ticket closed today may still have been in last Friday’s backlog. I built OpsLens to reconstruct the queue on any given day and trace missed service targets to individual tickets.</p>
-<div class="hero-actions"><a class="button button-primary" href="https://opslens.hillol.de/" target="_blank" rel="noopener noreferrer">Open dashboard ↗</a><a class="button button-outline" href="https://github.com/hjsarker/opslens" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-<div class="stats" aria-label="Project facts">
-<div class="stat"><strong>3,200</strong><span>Synthetic incidents</span></div>
-<div class="stat"><strong>7</strong><span>Independent validation rules</span></div>
-<div class="stat"><strong>SQL</strong><span>Tested SQLite reporting pipeline</span></div>
-</div></div></section>
+      <div class="case-introduction">
+        <p class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../../#work">Projects</a> / OpsLens</p>
+        <p class="eyebrow">IT service management · Incident reporting</p>
+        <h1 id="case-title">OpsLens</h1>
+        <p class="hero-intro">A ticket closed today may still have been in last Friday’s backlog. I built OpsLens to reconstruct the queue on any given day and trace missed service targets to individual tickets.</p>
+        <div class="hero-actions"><a class="button button-primary" href="https://opslens.hillol.de/" target="_blank" rel="noopener noreferrer">Open dashboard ↗</a><a class="button button-outline" href="https://github.com/hjsarker/opslens" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+        <div class="stats" aria-label="Project facts">
+        <div class="stat"><strong>3,200</strong><span>Synthetic incidents</span></div>
+        <div class="stat"><strong>7</strong><span>Validation rules</span></div>
+        <div class="stat"><strong>SQL</strong><span>SQLite reporting</span></div>
+        </div>
+      </div>
+      <figure class="image-panel"><img src="../../assets/previews/opslens-hero.webp" width="960" height="540" alt="OpsLens overview with incident totals, SLA compliance, and a ticket activity chart" fetchpriority="high" decoding="async"><figcaption>The service desk overview links SLA results to the underlying incidents.</figcaption></figure>
+    </div></section>
 <main id="case-main" class="wrap case-layout">
 <article>
 <section class="case-section" id="problem">
 <div class="section-label">01 / The problem</div><h2>Which tickets needed attention?</h2>
 <p>A service desk manager reviewing a missed target needs to know when the incident opened, which teams handled it and how much time counted towards the service level agreement (SLA). A list of current ticket statuses leaves much of that history out.</p>
 <p>I generated 3,200 synthetic incidents with time-stamped events. This lets a reader move from the service report to an individual ticket and inspect its history without exposing employer or customer data.</p>
-<figure class="image-panel"><img src="../../assets/previews/opslens-hero.webp" width="960" height="540" alt="OpsLens overview with incident totals, SLA compliance, and a ticket activity chart" loading="lazy"><figcaption>Start with SLA compliance in the dashboard. Compare it with the incident timeline and the published rules for the selected priority.</figcaption></figure>
+
 </section>
 <section class="case-section" id="architecture">
 <div class="section-label">02 / Architecture</div><h2>Reproducible data, calculated in SQL</h2>

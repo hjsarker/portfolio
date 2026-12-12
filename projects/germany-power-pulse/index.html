@@ -4,7 +4,7 @@
 <title>Germany Power Pulse Case Study | Hillol Sarker Jogesh</title>
 <meta name="description" content="How I handle missing electricity readings, negative prices and daylight saving time in a dashboard built with Germany’s SMARD market data.">
 <link rel="canonical" href="https://hillol.de/projects/germany-power-pulse/">
-<link rel="stylesheet" href="../../case-study.css?v=20261212-profile">
+<link rel="stylesheet" href="../../case-study.css?v=20261212-coast">
 <meta property="og:type" content="article"><meta property="og:title" content="Germany Power Pulse | Technical case study">
 <meta property="og:description" content="An electricity market analytics dashboard with reproducible ingestion and careful data-quality handling.">
 <meta property="og:url" content="https://hillol.de/projects/germany-power-pulse/">
@@ -13,21 +13,25 @@
 <a class="skip-link" href="#case-main">Skip to article</a>
 <header class="page-header"><div class="wrap"><a href="../../" class="brand">hillol<span>.de</span></a><nav class="header-links" aria-label="Page navigation"><a href="../../#work">All projects</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a></nav></div></header>
 <section class="case-hero" aria-labelledby="case-title"><div class="wrap">
-<p class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../../#work">Projects</a> / Germany Power Pulse</p>
-<p class="eyebrow">Energy data · Reporting quality</p>
-<h1 id="case-title">Germany<br>Power Pulse</h1>
-<p class="hero-intro">A missing solar reading and a zero reading mean different things. I built Germany Power Pulse to show hourly electricity prices, generation and demand alongside the gaps in the underlying data.</p>
-<div class="hero-actions"><a class="button button-primary" href="https://power-pulse.hillol.de/" target="_blank" rel="noopener noreferrer">Open dashboard ↗</a><a class="button button-outline" href="https://github.com/hjsarker/germany-power-pulse" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-<div class="stats" aria-label="Project facts">
-<div class="stat"><strong>13</strong><span>Market data series</span></div>
-<div class="stat"><strong>11</strong><span>Generation categories</span></div>
-<div class="stat"><strong>Hourly</strong><span>Market observation granularity</span></div>
-</div></div></section>
+      <div class="case-introduction">
+        <p class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../../#work">Projects</a> / Germany Power Pulse</p>
+        <p class="eyebrow">Energy data · Reporting quality</p>
+        <h1 id="case-title">Germany Power Pulse</h1>
+        <p class="hero-intro">A missing solar reading and a zero reading mean different things. I built Germany Power Pulse to show hourly electricity prices, generation and demand alongside the gaps in the underlying data.</p>
+        <div class="hero-actions"><a class="button button-primary" href="https://power-pulse.hillol.de/" target="_blank" rel="noopener noreferrer">Open dashboard ↗</a><a class="button button-outline" href="https://github.com/hjsarker/germany-power-pulse" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+        <div class="stats" aria-label="Project facts">
+        <div class="stat"><strong>13</strong><span>Market data series</span></div>
+        <div class="stat"><strong>11</strong><span>Generation categories</span></div>
+        <div class="stat"><strong>Hourly</strong><span>Data frequency</span></div>
+        </div>
+      </div>
+      <figure class="image-panel"><img src="../../assets/previews/power-pulse.jpg?v=20261212" width="1280" height="800" alt="Germany Power Pulse dashboard with wholesale electricity prices and generation data" fetchpriority="high" decoding="async"><figcaption>The dashboard shows market prices and generation alongside coverage.</figcaption></figure>
+    </div></section>
 <main class="wrap case-layout" id="case-main"><article>
 <section class="case-section" id="problem"><div class="section-label">01 / The problem</div><h2>How complete is the picture?</h2>
 <p>If a generation source goes unreported for an hour, treating it as zero can distort the renewable share. I wanted readers to see how much of a selected period supports each result before comparing it with another period.</p>
 <p>The dashboard uses observed wholesale market data from the German Federal Network Agency’s SMARD platform. It describes past conditions and makes no price forecasts.</p>
-<figure class="image-panel"><img src="../../assets/previews/power-pulse.jpg" width="1280" height="800" alt="Real Germany Power Pulse application screenshot showing SMARD market price and generation information" loading="lazy"><figcaption>Captured from the public Germany Power Pulse dashboard.</figcaption></figure>
+
 <div class="panel"><h3>Questions the dashboard supports</h3><ul><li>How did day-ahead wholesale prices change over the selected period?</li><li>When did hourly wholesale prices fall below zero?</li><li>How did the observed generation mix change?</li><li>How did high wind and solar output hours compare with other hours?</li><li>How complete are the underlying observations?</li></ul></div>
 </section>
 <section class="case-section" id="architecture"><div class="section-label">02 / Data flow</div><h2>From official API records to usable charts</h2>
