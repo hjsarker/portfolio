@@ -167,14 +167,15 @@ const problems=[];
       assert.match(await page.title(),/Business Applications & IT Service Management/);
 
       const visual=await page.evaluate(()=>{
-        const card=document.querySelector('.project-card');
+        const cover=document.querySelector('.project-card .project-visual');
         const heading=document.querySelector('#work-heading');
         const link=document.querySelector('link[href*="design.css"]');
         return {
           width:document.documentElement.clientWidth,
           scrollWidth:document.documentElement.scrollWidth,
           cards:document.querySelectorAll('.project-card').length,
-          radius:getComputedStyle(card).borderRadius,
+          coverRadius:getComputedStyle(cover).borderRadius,
+          coverOverflow:getComputedStyle(cover).overflow,
           headingWeight:getComputedStyle(heading).fontWeight,
           stylesheet:link?.getAttribute('href')
         };
@@ -359,7 +360,9 @@ const problems=[];
         await menuButton.click();
         assert.equal(await page.locator('#mobile-nav').isVisible(),false);
       }
-      assert.ok(parseFloat(visual.radius)>=18,'Refined card corner radius applied');
+      assert.equal(visual.coverRadius,'11px','Only the screenshot uses rounded corners');
+      assert.equal(visual.coverOverflow,'hidden','Screenshots stay within their frame');
+      assert.equal(await page.locator('.project-card').first().evaluate(e=>getComputedStyle(e).borderRadius),'0px');
       console.log('VISUAL '+size.name+': '+JSON.stringify(visual));
       await page.locator('[data-exp-company="hrc"]').first().waitFor();
       assert.equal(await page.locator('.exp-timeline-open').count(),1,'Only HRC should have Explore my work');
@@ -434,7 +437,7 @@ const problems=[];
       await context.close();
     }
     // Screen-width coverage outside the detailed desktop/390px interaction scenarios.
-    for(const width of [320,360,430,620,768,901,921,961,1180]){
+    for(const width of [320,360,375,390,430,620,768,901,921,961,1180]){
       const probe=await browser.newPage({viewport:{width,height:width===320?568:840},reducedMotion:'reduce'});
       try{
         for(const path of ['','projects/opslens/','projects/germany-power-pulse/','projects/hiredraftai/']){
@@ -451,6 +454,9 @@ const problems=[];
             assert.ok(name && nav && nav.y>=name.y+name.height,'Small screens keep case study navigation below the name');
           }
           if(!path){
+            const buttons=await probe.locator('.profile-actions a').evaluateAll(links=>links.map(a=>a.getBoundingClientRect()));
+            assert.equal(buttons.length,2);
+            assert.ok(Math.abs(buttons[0].top-buttons[1].top)<4,'Both introduction links share one row at '+width+'px');
             const contact=await probe.locator('#contact').boundingBox();
             const chat=await probe.locator('#vh-launcher').boundingBox();
             assert.ok(chat && chat.y>=contact.y && chat.y+chat.height<=contact.y+contact.height,
