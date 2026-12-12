@@ -422,7 +422,7 @@ const problems=[];
       await context.close();
     }
     // Screen-width coverage outside the detailed desktop/390px interaction scenarios.
-    for(const width of [320,360,430,768,901,1180]){
+    for(const width of [320,360,430,620,768,901,961,1180]){
       const probe=await browser.newPage({viewport:{width,height:width===320?568:840},reducedMotion:'reduce'});
       try{
         for(const path of ['','projects/opslens/','projects/germany-power-pulse/','projects/hiredraftai/']){
@@ -437,6 +437,13 @@ const problems=[];
             const name=await probe.locator('.page-header .brand').boundingBox();
             const nav=await probe.locator('.page-header .header-links').boundingBox();
             assert.ok(name && nav && nav.y>=name.y+name.height,'Small screens keep case study navigation below the name');
+          }
+          if(!path){
+            const header=await probe.locator('.site-header').boundingBox();
+            const chat=await probe.locator('#vh-launcher').boundingBox();
+            assert.ok(chat && chat.y>=header.y && chat.y+chat.height<=header.y+header.height,
+              'Chat stays in the navigation and never floats over page content at '+width+'px');
+            assert.ok(chat.width>=44 && chat.height>=44);
           }
           if(width===901 && !path){
             const actions=probe.locator('[aria-labelledby="p-power"] .project-links a');
