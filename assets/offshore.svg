@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none">
+  <title>Wind turbines along the North Sea horizon</title>
+  <defs>
+    <linearGradient id="distance">
+      <stop offset=".08" stop-color="white" stop-opacity="0"/>
+      <stop offset=".34" stop-color="white" stop-opacity=".46"/>
+      <stop offset=".66" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="haze"><path fill="url(#distance)" d="M0 0H1440V300H0z"/></mask>
+    <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#a9c5cb"/>
+      <stop offset=".12" stop-color="#c1d9dc"/>
+      <stop offset=".55" stop-color="#d0e3e5"/>
+      <stop offset="1" stop-color="#bdd6db"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#74959f"/>
+      <stop offset=".62" stop-color="#91adb5"/>
+      <stop offset="1" stop-color="#486e7e"/>
+    </linearGradient>
+    <path id="blade" fill="#6b909d" d="M-.95 -2C-1.6 -11 -3.4 -15 -3 -23Q-1.8 -66 .4 -96Q1 -100 1.65 -97Q3 -67 2 -21L.9 -2Z"/>
+    <g id="rotor">
+      <use xlink:href="#blade"/><use xlink:href="#blade" transform="rotate(120)"/><use xlink:href="#blade" transform="rotate(240)"/>
+      <circle r="3.3" fill="#567f8e"/><circle cx="-.9" cy="-.6" r="1.85" fill="#aec5c9"/>
+    </g>
+    <g id="tower">
+      <path d="M-1.5 -126H1.5L3 0H-3Z" fill="url(#steel)"/>
+      <path d="M-4 -9H4V-5H-4Z" fill="#748a90"/>
+      <path d="M-3 -5H3V0H-3Z" fill="#cca974"/>
+      <rect x="-3" y="-129" width="10" height="5" rx="1" fill="#638592"/>
+    </g>
+    <g id="turbine"><use xlink:href="#tower"/><use xlink:href="#rotor" transform="translate(-2 -127) rotate(14)"/></g>
+    <g id="turned"><use xlink:href="#tower"/><use xlink:href="#rotor" transform="translate(-2 -127) rotate(-36)"/></g>
+    <g id="reflection" stroke="#7199a6" stroke-linecap="round">
+      <path d="M-5 2h10m-9 2h7m-5 3h7m-13 3H4m-9 2h9m-7 5h9m-12 5h9m-11 7h15m-9 9h6" stroke-width="1.6" opacity=".55"/>
+      <path d="M-9 6h21m-15 9h10m-17 4H4m-10 5H8m-19 9H4m-14 10H7" opacity=".5"/>
+    </g>
+    <pattern id="ripples" width="278" height="23" patternUnits="userSpaceOnUse">
+      <path d="M1 3h39m11-1h12m44 1h31m2 0h9m38-2h49m-9 6h25M43 9h25m13-1h10m28 0h53m3 1h13M24 13h8m-18 2h38m60-1h14m55 2h53m26-3h15M67 19h41m13 1h7m26-2h39m23 4h16" stroke="#f4fafb" opacity=".55"/>
+      <path d="M0 6h23m54-1h56m56 2h26m43-3h18M52 13h53m36 0h32m43-1h23M19 20h15m12 0h11m88-4h19m71 3h33" stroke="#86afb8" opacity=".3"/>
+    </pattern>
+  </defs>
+  <g mask="url(#haze)">
+    <g opacity=".43">
+      <use xlink:href="#turned" transform="translate(543 249) scale(.14)"/>
+      <use xlink:href="#turbine" transform="translate(579 249) scale(.17)"/>
+      <use xlink:href="#turned" transform="translate(623 249) scale(.21)"/>
+      <use xlink:href="#turbine" transform="translate(670 249) scale(.24)"/>
+      <use xlink:href="#turned" transform="translate(1031 249) scale(.17)"/>
+      <use xlink:href="#turbine" transform="translate(1063 249) scale(.14)"/>
+      <use xlink:href="#turbine" transform="translate(1140 249) scale(.18)"/>
+      <use xlink:href="#turned" transform="translate(1176 249) scale(.23)"/>
+    </g>
+    <path d="M0 248H1440V300H0Z" fill="url(#water)"/>
+    <path d="M0 249H1440M90 251H1370M500 254H1440M720 260H1348" stroke="#e1eeee" stroke-opacity=".7"/>
+    <path d="M0 248H1440V300H0Z" fill="url(#ripples)"/>
+    <g opacity=".72">
+      <use xlink:href="#turned" transform="translate(734 251) scale(.37)"/>
+      <use xlink:href="#turned" transform="translate(922 251) scale(.32)"/>
+      <use xlink:href="#turbine" transform="translate(985 250) scale(.23)"/>
+      <use xlink:href="#turbine" transform="translate(1242 252) scale(.37)"/>
+      <use xlink:href="#reflection" transform="translate(734 251) scale(.45)"/>
+      <use xlink:href="#reflection" transform="translate(922 251) scale(.45)"/>
+      <use xlink:href="#reflection" transform="translate(1242 252) scale(.45)"/>
+    </g>
+    <g opacity=".88">
+      <use xlink:href="#turbine" transform="translate(820 256) scale(.7)"/>
+      <use xlink:href="#reflection" transform="translate(820 256) scale(.76)"/>
+      <use xlink:href="#turned" transform="translate(1352 261) scale(1.09)"/>
+      <use xlink:href="#reflection" transform="translate(1352 261) scale(1.12)"/>
+    </g>
+  </g>
+</svg>
