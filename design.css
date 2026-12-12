@@ -55,8 +55,6 @@ h2 em {color:#717177}
 .btn-primary:hover {background:#1985f2;color:#fff}
 .btn-ghost {color:#c6ddff;border-color:#7baeff59;background:transparent}
 .btn-ghost:hover {background:#0071e31d}
-.hero-bottom {justify-content:center;max-width:none;gap:35px;margin-top:72px;color:#a7a7ac;font-size:12px}
-.availability-dot {background:#7fbdff;box-shadow:0 0 0 5px #1676cb2b}
 .hero-location {color:#92929b}
 .hero-art {display:none}
 .hero-marquee {max-width:1200px;min-height:100px;gap:40px;border-top:1px solid #ffffff25}
@@ -171,7 +169,6 @@ h2 em {color:#717177}
   .hero h1 {font-size:clamp(47px,10vw,68px);line-height:1.07;margin:32px auto 24px}
   .hero-intro {font-size:16px;line-height:1.65;margin-bottom:29px}
   .hero-actions {gap:12px}
-  .hero-bottom {margin-top:52px;gap:12px;flex-direction:column}
   .hero-marquee {display:block;padding:23px 0 27px}
   .marquee-companies {gap:14px 24px}
   .marquee-companies span {font-size:14px}
@@ -225,7 +222,6 @@ h2 em {color:#717177}
 .hero-eyebrow {display:inline-flex;justify-content:flex-start}
 .hero-intro {margin:0 0 34px}
 .hero-actions {justify-content:flex-start}
-.hero-bottom {justify-content:flex-start;gap:18px 28px;margin-top:54px;flex-wrap:wrap}
 .hero-visual {display:flex;justify-content:flex-end;align-items:center;position:relative;z-index:3}
 .hero-portrait-panel {width:min(100%,390px);padding:16px;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 80px rgba(0,0,0,.32);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .hero-portrait-frame {position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(180deg,#23242b,#141519)}
@@ -280,7 +276,7 @@ h2 em {color:#717177}
   .hero-layout {grid-template-columns:1fr;gap:34px;text-align:center;padding-top:118px;padding-bottom:96px}
   .hero-copy {max-width:820px;margin:0 auto}
   .hero-eyebrow {justify-content:center}
-  .hero-intro,.hero-actions,.hero-bottom {justify-content:center;margin-left:auto;margin-right:auto}
+  .hero-intro,.hero-actions {justify-content:center;margin-left:auto;margin-right:auto}
   .hero-visual {justify-content:center}
   .marquee-companies {grid-template-columns:repeat(3,minmax(0,1fr))}
   .project-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -322,7 +318,7 @@ h2 em {color:#717177}
 .timeline-heading .part-time{display:inline-flex;margin-left:0;white-space:nowrap}
 .timeline li{scroll-margin-top:100px}
 
-.contact-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 23px;max-width:675px}
+.contact-methods{display:grid;grid-template-columns:minmax(0,1fr);margin:28px 0 23px;max-width:360px}
 .contact-method{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-decoration:none;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 18px 20px;transition:background .3s ease,border-color .3s ease,transform .3s ease}
 .contact-method:hover{background:rgba(255,255,255,.13);border-color:rgba(123,180,255,.55);transform:translateY(-3px)}
 .contact-method-label{font-size:10px;letter-spacing:.17em;color:#919cac;font-weight:750}
@@ -387,7 +383,6 @@ h1,h2,h3 { font-feature-settings: "kern"; }
 }
 .hero-intro { max-width:680px; margin:0 auto 37px;line-height:1.66; }
 .hero-actions { justify-content:center; }
-.hero-bottom { max-width:850px; margin:60px auto 0;justify-content:center;gap:14px 32px; }
 .hero h1 em { background-image:linear-gradient(110deg,#f8f9fc 4%,#c8cfdc 49%,#8593ac 100%) }
 
 /* The small navigation portrait enlarges smoothly without moving other controls. */
@@ -451,7 +446,6 @@ h1,h2,h3 { font-feature-settings: "kern"; }
   .hero-layout { width:calc(100% - 38px);padding-top:90px;padding-bottom:83px; }
   .hero h1 { font-size:clamp(43px,9.2vw,66px);line-height:1.1;margin:31px auto 25px;letter-spacing:-.065em;}
   .hero-intro {font-size:16px;line-height:1.68;margin-bottom:27px;}
-  .hero-bottom { margin-top:42px;flex-direction:column;gap:10px; }
   .brand-photo:hover,.brand:focus-visible .brand-photo {transform:scale(1.24);}
   .marquee-companies .company-hrc img {width:148px;height:51px;transform:scale(1.08);}
 }
@@ -1149,7 +1143,7 @@ button,input{font:inherit}
 
 
 /* ===============================================================
-   Virtual Hillol · recruiter conversation preview
+   Virtual Hillol · portfolio chat
    Private document fields never appear in these public UI styles.
    =============================================================== */
 .vh-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -1242,7 +1236,7 @@ button,input{font:inherit}
 }
 .vh-chip:hover{background:#eaf3ff;border-color:#a1c5ee}
 .vh-form{padding:11px 15px 13px;flex:none;border-top:1px solid #e7ebf1;background:#fff}
-.vh-action-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.vh-action-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:10px}
 .vh-mini-action{border:0;background:transparent;color:#4674a8;font:660 10.5px var(--sans);
   padding:4px 1px;cursor:pointer}
 .vh-mini-action:hover{text-decoration:underline;text-underline-offset:3px}
@@ -1443,7 +1437,6 @@ button,input{font:inherit}
 .mobile-quicklinks .quicklink:focus-visible {
   outline:2px solid #8cb9ff;outline-offset:3px;
 }
-.header-quicklinks .quicklink-phone {background:rgba(144,219,168,.09);}
 .header-quicklinks .quicklink-email {background:rgba(152,185,246,.08);}
 .mobile-quicklinks {display:none;}
 @media(max-width:1180px){
@@ -1528,7 +1521,7 @@ button,input{font:inherit}
 }
 
 
-/* Recruiter-focused updates: professional role and selected project order. */
+/* Professional focus and selected project order. */
 .hero-professional-line{
   max-width:750px;margin:-1px auto 18px;
   color:#d7e4f6;font-size:clamp(13px,1.34vw,17px);
@@ -1712,7 +1705,7 @@ button,input{font:inherit}
 .hero .hero-copy {max-width:none;margin:0;text-align:left}
 .hero .hero-location {margin:0;color:#c6c6cd;font-size:13px;font-weight:620}
 .hero .hero-copy h1 {
-  font-size:clamp(36px,4.5vw,66px);
+  font-size:clamp(28px,4.1vw,53px);
   line-height:1.05;
   letter-spacing:-.055em;
   margin:14px 0 18px;
@@ -1726,17 +1719,6 @@ button,input{font:inherit}
   color:#c1c1c8;
 }
 .hero .hero-actions {justify-content:flex-start;gap:10px}
-.hero .hero-bottom {
-  max-width:none;
-  margin:16px 0 0;
-  justify-content:flex-start;
-  align-items:center;
-  gap:8px 14px;
-  flex-direction:row;
-  flex-wrap:wrap;
-  color:#c6c6cd;
-}
-.hero .hero-contact {display:none}
 .hero-copy .vh-hero-invite {margin:15px 0 0}
 .hero-project {
   position:relative;
@@ -1780,10 +1762,8 @@ button,input{font:inherit}
   line-height:1.45;
 }
 .hero-proof a span {color:#c1c1c8;font-size:13px}
-.hero-proof a:hover strong,
-.hero-contact:hover {text-decoration:underline;text-underline-offset:4px}
-.hero-proof a:focus-visible,
-.hero-contact:focus-visible {outline:2px solid #9dc5ff;outline-offset:2px}
+.hero-proof a:hover strong {text-decoration:underline;text-underline-offset:4px}
+.hero-proof a:focus-visible {outline:2px solid #9dc5ff;outline-offset:2px}
 @media(max-width:720px) {
   .hero .hero-layout {
     grid-template-columns:minmax(0,1fr);
@@ -1791,22 +1771,13 @@ button,input{font:inherit}
     gap:19px;
     width:calc(100% - 38px);
   }
-  .hero .hero-copy h1 {font-size:clamp(32px,7.3vw,48px);margin:10px 0 13px}
+  .hero .hero-copy h1 {font-size:clamp(26px,7.6vw,48px);margin:10px 0 13px}
   .hero .hero-intro {margin-bottom:16px}
-  .hero .hero-bottom {margin-top:6px}
-  .hero .hero-contact {
-    display:inline-flex;
-    min-height:44px;
-    align-items:center;
-    gap:4px;
-    color:#e2ecff;
-    font-weight:650;
-  }
   .hero-project {border-radius:16px}
   .hero-project figcaption {padding:12px 14px}
 }
 @media(max-width:480px) {
-  .hero .hero-copy h1 {font-size:clamp(28px,8.2vw,38px)}
+  .hero .hero-copy h1 {font-size:clamp(24px,7.65vw,37px)}
   .hero .hero-actions .btn {padding-inline:12px;gap:5px}
   .hero-proof ul {grid-template-columns:minmax(0,1fr);gap:0}
   .hero-proof a {grid-template-columns:minmax(108px,.85fr) 1fr;gap:8px;align-items:baseline;min-height:44px}
@@ -1814,7 +1785,6 @@ button,input{font:inherit}
 @media(max-width:355px) {
   .hero .hero-actions {gap:8px}
   .hero .hero-actions .btn-ghost {padding-inline:0;border-color:transparent}
-  .hero-availability-scope {display:none}
 }
 
 
@@ -1851,7 +1821,6 @@ button,input{font:inherit}
     text-align:center;padding:10px 8px;min-height:42px;
     font-size:12px;line-height:1.3;
   }
-  .hero-bottom{gap:10px}
   .vh-launcher{bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:390px){
@@ -1860,7 +1829,7 @@ button,input{font:inherit}
 }
 
 
-/* Compact mobile recruiter chat launcher: keep content unobstructed. */
+/* Compact mobile chat launcher: keep content unobstructed. */
 @media(max-width:720px){
   .vh-launcher{
     width:54px;max-width:54px;height:54px;min-height:54px;
@@ -1871,7 +1840,6 @@ button,input{font:inherit}
   .vh-launcher-copy,.vh-launcher-arrow{display:none!important}
   .vh-launcher-mark{width:37px;height:37px}
   .vh-hero-invite{display:none}
-  .hero-bottom{margin-top:17px}
 }
 
 
@@ -2013,6 +1981,7 @@ button,input{font:inherit}
 }
 .about .about-copy{padding-top:5px}
 .about .about-copy p{font-size:14.5px;line-height:1.69;margin-bottom:0}
+.about .about-copy p:not(.lead) + p{margin-top:14px}
 .about .about-copy p.lead{
   font-size:clamp(18px,1.65vw,22px);
   line-height:1.5;
@@ -2059,7 +2028,7 @@ button,input{font:inherit}
 }
 
 
-/* Virtual Hillol portrait greeting: recruiter-friendly speech bubble */
+/* Virtual Hillol portrait greeting */
 .vh-launcher,
 .vh-launcher.vh-launcher--compact{
   position:fixed;

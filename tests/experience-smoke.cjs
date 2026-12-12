@@ -122,25 +122,25 @@ const problems=[];
         'Chat header photo loads successfully');
       assert.equal(await page.locator('.vh-footnote a[href="./privacy.html"]').count(),1,'Privacy details remain accessible');
       assert.match(await page.locator('.vh-message').first().innerText(),/I'm Virtual Hillol/);
-      await page.locator('.vh-chip').filter({hasText:'What experience do you have in IT support?'}).click();
-      assert.match(await page.locator('.vh-message').last().innerText(),/HRC|IT support|Jira/i);
+      assert.equal(await page.locator('#vh-jd').count(),0);
+      assert.doesNotMatch(await vh.innerText(),/job description|visa|work permit|recruiter/i);
+      await page.locator('.vh-chip').filter({hasText:'How did you work with billing vendors?'}).click();
+      assert.match(await page.locator('.vh-message').last().innerText(),/HRC Technologies/);
       await page.locator('#vh-input').fill('Can you share your phone number?');
       await page.locator('#vh-send').click();
-      assert.match(await page.locator('.vh-message').last().innerText(),/\+49 157 5061 2784/,'Approved recruiter phone available in preview mode');
+      assert.match(await page.locator('.vh-message').last().innerText(),/hjsarker@gmail\.com/);
+      assert.doesNotMatch(await page.locator('.vh-message').last().innerText(),/\d{3}|tel:/);
       await page.locator('#vh-input').fill('What experience do you have with Power BI and SQL?');
       await page.locator('#vh-send').click();
       assert.match(await page.locator('.vh-message').last().innerText(),/TK Elevator|Databricks/);
-      await page.locator('#vh-input').fill('What is your visa situation and can you work full-time?');
+      await page.locator('#vh-input').fill('What is your visa situation?');
       await page.locator('#vh-send').click();
-      assert.match(await page.locator('.vh-message').last().innerText(),/student residence permit/i);
-      assert.match(await page.locator('.vh-message').last().innerText(),/ZAB/);
-      assert.match(await page.locator('.vh-message').last().innerText(),/three weeks/);
-      assert.match(await page.locator('.vh-message').last().innerText(),/estimate, not a guaranteed/i);
-      await page.locator('#vh-input').fill('Job description: We are looking for an IT support engineer experienced with Microsoft 365, Jira, Windows, Power BI, SQL and Kubernetes. Fluent German B2 required. Responsibilities include supporting incidents and maintaining reports.');
-      await page.locator('#vh-send').click();
-      assert.match(await page.locator('.vh-message').last().innerText(),/DOCUMENTED EXPERIENCE/);
-      assert.match(await page.locator('.vh-message').last().innerText(),/Kubernetes|cloud administration/i);
-      assert.match(await page.locator('.vh-message').last().innerText(),/German/);
+      assert.match(await page.locator('.vh-message').last().innerText(),/private/);
+      for(const question of ['Are you open to work?', 'Can you review a job description?', 'What is your notice period?']){
+        await page.locator('#vh-input').fill(question);
+        await page.locator('#vh-send').click();
+        assert.match(await page.locator('.vh-message').last().innerText(),/not considering new roles/);
+      }
       await page.screenshot({path:'qa-'+size.name+'-virtual-hillol.png',timeout:30000});
       // Live mode UI is tested with a safe mock response, not a paid API call.
       const livePage=await context.newPage();
@@ -149,7 +149,9 @@ const problems=[];
         headers:{'access-control-allow-origin':'http://127.0.0.1:8765','content-type':'application/json'},
         body:JSON.stringify({service:'Virtual Hillol API',mode:'live',model:'openai/gpt-6-luna',operational:true})
       }));
+      let modelRequests=0;
       await livePage.route('https://virtual-hillol-api-xi.vercel.app/api/chat',async route=>{
+        modelRequests++;
         const post=route.request().postDataJSON();
         assert.equal(post.messages.at(-1).role,'user');
         await route.fulfill({
@@ -162,6 +164,15 @@ const problems=[];
       await livePage.locator('#vh-launcher').click();
       await livePage.waitForFunction(()=>document.querySelector('#vh-mode')?.textContent==='Online',null,{timeout:10000});
       assert.equal(await livePage.locator('#vh-mode').innerText(),'Online');
+      for(const [question,expected] of [
+        ['Can I get your phone number?',/hjsarker@gmail\.com/],
+        ['Are you available for a new role?',/not considering new roles/]
+      ]){
+        await livePage.locator('#vh-input').fill(question);
+        await livePage.locator('#vh-send').click();
+        assert.match(await livePage.locator('.vh-message').last().innerText(),expected);
+      }
+      assert.equal(modelRequests,0,'Contact and hiring questions are answered locally');
       await livePage.locator('#vh-input').fill('Tell me about your Power BI and SQL skills.');
       await livePage.locator('#vh-send').click();
       await livePage.waitForFunction(()=>document.querySelector('.vh-message:last-child')?.textContent.includes('9+ years of combined experience'),null,{timeout:15000});
@@ -202,10 +213,13 @@ const problems=[];
       assert.equal(safeKb.projects.length,8);
       assert.ok(safeKb.projects.some(project=>project.name==='BahnPulse'));
       assert.ok(safeKb.projects.some(project=>project.name==='OpsLens'&&project.url==='https://opslens-hjsarkers-projects.vercel.app/'));
-      assert.equal(safeKb.identity.publicContact.phone,'+49 157 5061 2784');
-      assert.ok(!JSON.stringify(safeKb).includes('Kurfürstenstraße'));
-      assert.ok(!JSON.stringify(safeKb).includes('1992-12-09'));
-      assert.ok(!JSON.stringify(safeKb).includes('160-038-907'));
+      assert.equal(safeKb.identity.publicContact.email,'hjsarker@gmail.com');
+      assert.ok(!('phone' in safeKb.identity.publicContact));
+      assert.ok(!('visa' in safeKb || 'workingPreference' in safeKb.identity || 'availability' in safeKb.identity));
+      assert.doesNotMatch(JSON.stringify(safeKb),/streetAddress|dateOfBirth|certificateId|\+\d{2}[\d ()-]{8,}/i);
+      assert.equal(await page.locator('a[href^="tel:"],.availability').count(),0);
+      assert.doesNotMatch(await page.locator('body').textContent(),/open to full-time|interested in full-time|paste a job description/i);
+      assert.match(await page.title(),/Business Applications & IT Service Management/);
 
       const visual=await page.evaluate(()=>{
         const card=document.querySelector('.project-card');
@@ -346,10 +360,10 @@ const problems=[];
 
       assert.deepEqual(await page.locator('.project-grid .project-card h3').allTextContents(),[
         'OpsLens','Germany Power Pulse','HireDraftAI','Auto Pulse','BahnPulse','Cosmic Atlas','AI: The Long Road to Now'
-      ],'Recruiter-focused project order');
+      ],'Featured project order');
       assert.equal(await page.locator('.project-collaboration h3').innerText(),'Collective AI Tools');
       assert.equal(await page.locator('.filter[data-filter="collab"]').count(),0,'Collaboration moved out of the featured grid');
-      assert.match(await page.locator('#hero-title').innerText(),/IT operations &\s+business intelligence\./);
+      assert.match(await page.locator('#hero-title').innerText(),/Business applications\s+& IT service management\./);
       await page.locator('.filter[data-filter="data"]').click();
       assert.equal(await page.locator('.project-card:visible').count(),4,'Data filter includes BahnPulse and OpsLens');
       assert.equal(await showMore.isVisible(),false,'Category filters show every match immediately');
@@ -373,17 +387,16 @@ const problems=[];
       await page.locator('#portrait-dialog-close').click();
       assert.equal(await portraitDialog.isVisible(),false,'Close button dismisses portrait');
       const headerLinks=page.locator('.header-quicklinks a');
-      assert.equal(await headerLinks.count(),5,'Five professional and contact links in header');
+      assert.equal(await headerLinks.count(),4,'Four professional and contact links in header');
       const expectedHeaderLinks=[
         'https://www.linkedin.com/in/hjsarker/',
         'https://github.com/hjsarker',
         'https://hiredraftai.com/',
-        'tel:+4915750612784',
         'mailto:hjsarker@gmail.com?subject=Portfolio%20enquiry'
       ];
       assert.deepEqual(await headerLinks.evaluateAll(items=>items.map(link=>link.getAttribute('href'))),expectedHeaderLinks);
       const pngs=page.locator('.header-quicklinks img');
-      assert.equal(await pngs.count(),5,'Five self-hosted PNG icons');
+      assert.equal(await pngs.count(),4,'Four self-hosted PNG icons');
       await page.waitForFunction(()=>[...document.querySelectorAll('.header-quicklinks img')].every(img=>img.complete&&img.naturalWidth>0));
       if(size.name==='desktop'){
         assert.equal(await page.locator('.header-quicklinks').isVisible(),true,'Icon dock visible on desktop');
@@ -392,7 +405,7 @@ const problems=[];
         const menuButton=page.locator('#mobile-toggle');
         await menuButton.click();
         assert.equal(await page.locator('.mobile-quicklinks').isVisible(),true,'Mobile menu contains contact icons');
-        assert.equal(await page.locator('.mobile-quicklinks a:visible').count(),5);
+        assert.equal(await page.locator('.mobile-quicklinks a:visible').count(),4);
         await menuButton.click();
         assert.equal(await page.locator('#mobile-nav').isVisible(),false);
       }

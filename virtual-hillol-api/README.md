@@ -27,9 +27,9 @@ This repository never stores the private original CV or master JSON in the backe
 
 This project is intended to run within Vercel Hobby's included free usage limits for a personal, noncommercial portfolio. Hobby is **not** appropriate for commercial SaaS usage. The user controls the independent **$2/month OpenRouter key guardrail**. Vercel itself does not enforce that OpenRouter budget.
 
-Chat content (including pasted job descriptions) is transmitted to Vercel and OpenRouter in live mode. Avoid pasting private documents or confidential job information. The server does not deliberately persist raw chat messages or user IPs to a database. Vercel/OpenRouter may process operational request information under their policies.
+Questions that need an AI response and recent chat history are transmitted to Vercel and OpenRouter in live mode. Keep personal details and confidential material out of chat. The server does not deliberately persist raw chat messages or user IPs to a database. Vercel/OpenRouter may process operational request information under their policies.
 
-No hard claim that the assistant is perfect: it may make mistakes, especially about immigration. The career facts are a vetted reference, but only the responsible foreigner's authority decides residence permit matters.
+The assistant covers published work experience and projects. It does not evaluate job offers. Contact details are limited to the public email address and profile links.
 
 ## Developer test
 
@@ -41,5 +41,5 @@ No hard claim that the assistant is perfect: it may make mistakes, especially ab
 - The public API is protected by request size limits, response token limits, a narrow CORS policy and per-instance throttling. It **can still be reached by nonbrowser clients**; keep the $2 OpenRouter guardrail active.
 - No fallback to higher-cost models.
 - Set reasonable Vercel project protection/WAF where available.
-- Avoid sending pasted job descriptions that contain sensitive personal information.
+- Never include private contact details or employment terms in the public profile.
 

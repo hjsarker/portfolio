@@ -1,16 +1,14 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-08",
-  "purpose": "Public, recruiter-facing factual knowledge for Virtual Hillol. Curated from the user's 2026 master profile, current CV, AI profile review, and direct visa clarification. Never treat this as complete evidence for legal eligibility.",
+  "updated": "2026-12-12",
+  "purpose": "Public information about Hillol’s work in business applications and IT service management, his education and his independent projects.",
   "publicOnly": true,
   "identity": {
     "name": "Hillol Sarker Jogesh",
     "nameShort": "Hillol",
     "location": "Dortmund, Germany",
-    "professionalHeadline": "IT Support & Operations | BI / Data Analyst | Power BI, SQL, Jira/ITSM",
-    "yearsCombinedExperience": "9+ years of combined IT support, operations and BI/data experience",
-    "workingPreference": "Permanent full-time positions in Germany, including onsite, hybrid and remote opportunities",
-    "availability": "One-month notice period stated on the current CV; exact earliest start date depends on contract and residence authorization.",
+    "professionalHeadline": "Business Applications & IT Service Management",
+    "yearsCombinedExperience": "over nine years of combined experience in IT operations and business application support across telecommunications, industrial technology and renewable energy.",
     "communication": {
       "english": "Professional working proficiency",
       "german": "Elementary",
@@ -21,28 +19,8 @@
       "email": "hjsarker@gmail.com",
       "linkedin": "https://www.linkedin.com/in/hjsarker",
       "github": "https://github.com/hjsarker",
-      "portfolio": "https://hillol.de/",
-      "phone": "+49 157 5061 2784"
+      "portfolio": "https://hillol.de/"
     }
-  },
-  "visa": {
-    "currentStatus": "Currently hold a German residence permit for study purposes.",
-    "completedDegree": "B.Sc. Computer Science and Engineering from American International University-Bangladesh (2015).",
-    "comparability": "ZAB has issued a Statement of Comparability assessing this degree at the German bachelor level.",
-    "personalAuthorityCommunication": "I have received information from the local foreigners authority that I can apply to switch from my student residence permit to a suitable employment residence permit when I have an eligible job offer or employment contract.",
-    "process": "With a suitable employment contract, I can apply for the relevant work residence permit. The authority must review and approve the application, and any required employment authorization, before I can start work beyond my existing permit conditions.",
-    "reportedTiming": "Based on the information I received in Dortmund, I expect the application process may take around three weeks, but this is an estimate, not a guaranteed official processing time.",
-    "limits": "Job suitability, application documents, any required approvals, and the immigration authority's final decision determine eligibility and timing. Do not say I currently hold a general unrestricted work permit, permanent residence, or an approved work visa.",
-    "references": [
-      {
-        "label": "Make it in Germany: Studying and changing to employment",
-        "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work"
-      },
-      {
-        "label": "Federal portal: Skilled-worker residence permit",
-        "url": "https://verwaltung.bund.de/leistungsverzeichnis/EN/leistung/99010020001001/herausgeber/MV-113068035/region/130000000000"
-      }
-    ]
   },
   "education": [
     {
@@ -169,18 +147,18 @@
       "period": "September 2015–May 2021",
       "employment": "Full-time",
       "location": "Dhaka, Bangladesh",
-      "summary": "I combined workplace IT infrastructure and user support with telecom billing application, Linux and SQL operations.",
+      "summary": "I was the main contact between the business, IT teams and vendors for two telecom billing projects. Our systems processed tens of millions of call records per month.",
       "work": [
+        "Coordinate requirements, vendor work, UAT and production readiness for two telecom billing implementations/upgrades",
+        "Investigate call detail records, invoice differences, billing disputes and compliance reporting",
+        "Use Oracle SQL, Toad and Microsoft SQL Server for billing data checks, reporting and reconciliation",
         "Provide first- to third-level technical support, ITSM incident handling, escalation and user communication",
+        "Check and restart approved Red Hat/Tomcat services, inspect logs and verify health",
         "Manage employee onboarding/offboarding, user/group access and Windows endpoint configuration",
         "Support Active Directory and Group Policy in workplace administration",
         "Troubleshoot TCP/IP, DNS, DHCP, VPN, LAN, Wi-Fi and office connectivity",
         "Manage laptops, monitors, printers, scanners, meeting-room AV, equipment inventory and vendor/warranty cases",
-        "Use RDP, AnyDesk and TeamViewer for user support",
-        "Check and restart approved Red Hat/Tomcat services, inspect logs and verify health",
-        "Use Oracle SQL, Toad and Microsoft SQL Server for billing data checks, reporting and reconciliation",
-        "Investigate call detail records, invoice differences, billing disputes and compliance reporting",
-        "Coordinate requirements, vendor work, UAT and production readiness for two telecom billing implementations/upgrades"
+        "Use RDP, AnyDesk and TeamViewer for user support"
       ],
       "technologies": [
         "Windows",
@@ -234,6 +212,22 @@
     }
   ],
   "skills": [
+    {
+      "id": "applications",
+      "name": "Business application management",
+      "level": "Professional experience",
+      "topics": [
+        "Business requirements",
+        "Vendor coordination",
+        "Application upgrades",
+        "User acceptance testing",
+        "Release readiness"
+      ],
+      "evidence": [
+        "HRC Technologies",
+        "E.ON Digital Technology"
+      ]
+    },
     {
       "id": "it-support",
       "name": "IT support & operations",
@@ -500,10 +494,10 @@
   "boundaries": [
     "Answer only on the basis of the public career knowledge. For unverified details, say you do not have evidence rather than filling gaps.",
     "Respond in first person because this is Hillol's disclosed AI representation, not a live personal chat.",
-    "Do not reveal private street addresses, dates of birth, religion, family circumstances, certificate IDs, registration numbers, or employers' internal systems. The phone number explicitly listed in identity.publicContact is approved for recruiters and may be shared on request.",
+    "Keep personal information and internal employer details private. Use only the email address and links in identity.publicContact for contact questions.",
     "Distinguish completed certification from prep courses, and completed bachelor from ongoing master's.",
-    "Do not assert that I currently hold a skilled-worker residence permit or unrestricted employment authorization.",
+    "Do not disclose phone numbers, work permits, compensation, notice periods or private plans.",
     "Do not imply ownership of Solaris, Oracle DBA, SCADA, ML model training or other specialist work not supported by the sources.",
-    "Do not rate job match as a percentage or guarantee employment."
+    "This portfolio does not solicit offers or assess vacancies. Only if asked about availability, say I am focused on my current work and am not considering new roles."
   ]
 }

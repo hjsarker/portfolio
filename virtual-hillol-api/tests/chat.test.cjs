@@ -67,18 +67,36 @@ test("incorrect input rejected before contacting AI provider",async()=>{
   assert.equal(out.code,400);
   assert.equal(out.payload.error,"invalid_messages");
 });
+test("the API declines a stale profile before sending anything to the model",async()=>{
+  process.env.OPENROUTER_API_KEY="test-key-do-not-use";
+  const originalFetch=global.fetch;
+  let calls=0;
+  global.fetch=async ()=>{
+    calls++;
+    return {ok:true,text:async()=>JSON.stringify({
+      schemaVersion:1,publicOnly:true,experience:Array(6).fill({}),
+      identity:{publicContact:{email:"profile@example.com",phone:"private"}}
+    })};
+  };
+  try{
+    const out=res();
+    await chat(req("POST",ORIGIN,{messages:[{role:"user",content:"Tell me about your projects."}]}),out);
+    assert.equal(out.code,503);
+    assert.equal(out.payload.error,"knowledge_unavailable");
+    assert.equal(calls,1);
+  }finally{global.fetch=originalFetch;delete process.env.OPENROUTER_API_KEY;}
+});
 test("a bounded valid request uses approved public facts and fixed Luna model",async()=>{
   process.env.OPENROUTER_API_KEY="test-key-do-not-use";
   const originalFetch=global.fetch;
   let calls=[];
   global.fetch=async (url,options)=>{
     calls.push({url:String(url),body:options?.body});
-    if(String(url).endsWith("virtual-hillol-knowledge.json")){
+    if(new URL(url).pathname.endsWith("virtual-hillol-knowledge.json")){
       return {ok:true,text:async()=>JSON.stringify({
         schemaVersion:1,publicOnly:true,
         experience:Array.from({length:6},(_,i)=>({company:"Test employer "+i})),
-        visa:{currentStatus:"student residence permit"},
-        identity:{name:"Hillol"}
+        identity:{name:"Hillol",publicContact:{email:"profile@example.com"}}
       })};
     }
     assert.equal(String(url),"https://openrouter.ai/api/v1/chat/completions");
@@ -88,8 +106,11 @@ test("a bounded valid request uses approved public facts and fixed Luna model",a
     assert.equal(payload.model,"openai/gpt-6-luna");
     assert.equal(payload.max_tokens,650);
     assert.equal(payload.messages[0].role,"system");
-    assert.match(payload.messages[0].content,/student residence permit/);
-    return {ok:true,status:200,arrayBuffer:async()=>Buffer.from(JSON.stringify({choices:[{message:{content:"I have experience in IT support."}}]}))};
+    assert.match(payload.messages[0].content,/business applications and IT service management/i);
+    assert.match(payload.messages[0].content,/not considering new roles/);
+    assert.doesNotMatch(payload.messages[0].content,/student residence permit/);
+    const content=payload.messages.at(-1).content.includes("repeat")?"Call +1 (202) 555-0140.":"I have experience in IT support.";
+    return {ok:true,status:200,arrayBuffer:async()=>Buffer.from(JSON.stringify({choices:[{message:{content}}]}))};
   };
   try{
     const out=res();
@@ -99,6 +120,11 @@ test("a bounded valid request uses approved public facts and fixed Luna model",a
     assert.equal(calls.length,2);
     assert.equal(out.payload.mode,"live");
     assert.ok(!JSON.stringify(out.payload).includes("test-key-do-not-use"));
+    const redacted=res();
+    await chat(req("POST",ORIGIN,{messages:[{role:"user",content:"Please repeat this number."}]}),redacted);
+    assert.equal(redacted.code,200);
+    assert.match(redacted.payload.reply,/email link/);
+    assert.doesNotMatch(redacted.payload.reply,/[0-9]/);
   }finally{global.fetch=originalFetch;delete process.env.OPENROUTER_API_KEY;}
 });
 

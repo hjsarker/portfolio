@@ -2,7 +2,7 @@
 
 **Live site:** [hillol.de](https://hillol.de/)
 
-A recruiter-facing portfolio covering IT operations, application support, business intelligence, data quality and practical software projects. Built as a static, responsive website and published through GitHub Pages.
+My work in business applications and IT service management, from telecom billing systems to IT/OT operations in renewable energy. The site also includes my independent projects and technical case studies.
 
 ## Explore the site
 
@@ -25,13 +25,11 @@ Germany Power Pulse, Auto Pulse, OpsLens, HireDraftAI, BahnPulse, Cosmic Atlas a
 - `case-study.css` and `projects/*/index.html`: Dedicated accessible, source-grounded technical case studies.
 - `assets/previews/`: Locally hosted screenshots from publicly accessible project pages. The OpsLens screenshot comes from its published repository documentation.
 - `assets/portrait.webp`: Portrait used in the header and enlarged-image dialog.
-- `virtual-hillol.js` and `data/virtual-hillol-knowledge.json`: Optional recruiter chatbot UI and reviewed public career information.
+- `virtual-hillol.js` and `data/virtual-hillol-knowledge.json`: Portfolio chat and reviewed public information about my work and projects.
 - `experience-explorer.js`: Interactive, sanitized HRC work walkthrough.
 - `scripts/capture-project-previews.cjs`: Reproducible screenshot and social-card generation.
 - `share-card.html` and `assets/social/portfolio-share.jpg`: Social sharing preview built from the approved portrait and authored positioning.
 - `sitemap.xml`, `robots.txt`, `CNAME`: Search and custom domain settings.
-
-The website does not publish a generic CV, because CVs are tailored to individual applications.
 
 ## Run locally
 
@@ -58,4 +56,4 @@ Employment descriptions must remain consistent with documented work history. Tec
 
 ---
 
-For recruiter enquiries: [LinkedIn](https://www.linkedin.com/in/hjsarker/) · [Email](mailto:hjsarker@gmail.com) · [Portfolio](https://hillol.de/)
+[LinkedIn](https://www.linkedin.com/in/hjsarker/) · [Email](mailto:hjsarker@gmail.com) · [Portfolio](https://hillol.de/)
