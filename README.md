@@ -6,20 +6,24 @@ My work in business applications and IT service management, from telecom billing
 
 ## Explore the site
 
-The homepage introduces my work in business applications and IT service management. Each employer logo and area of expertise links to the relevant role. The optional Virtual Hillol assistant is in Contact. The project section features OpsLens, Germany Power Pulse and HireDraftAI. Visitors can reveal four more projects or use a category filter to see every match.
+The homepage introduces my work in business applications and IT service management. Each employer logo and area of expertise links to the relevant role. The optional Virtual Hillol assistant is in Contact. The project section features StromAtlas, OpsLens and Germany Power Pulse. Visitors can reveal five more projects or use a category filter to see every match.
 
 **Technical case studies**
+
+- [StromAtlas electricity map](https://hillol.de/stromatlas/) and [case study](https://hillol.de/projects/stromatlas/) · [source repository](https://github.com/hjsarker/stromatlas)
 
 - [OpsLens: incident analytics, SQL and SLA reporting](https://hillol.de/projects/opslens/)
 - [Germany Power Pulse: hourly energy data and completeness checks](https://hillol.de/projects/germany-power-pulse/)
 - [HireDraftAI: an AI-assisted application workflow](https://hillol.de/projects/hiredraftai/)
 - HRC Technologies interactive walkthrough, available from the Experience section of the homepage. It uses sanitized illustrations and does not publish employer records.
 
-**Seven featured public projects**
+**Eight featured public projects**
 
-Germany Power Pulse, Auto Pulse, OpsLens, HireDraftAI, BahnPulse, Cosmic Atlas and AI: The Long Road to Now. The collaboration section lists Collective AI Tools separately. The portfolio does not include private product source code.
+StromAtlas, Germany Power Pulse, Auto Pulse, OpsLens, HireDraftAI, BahnPulse, Cosmic Atlas and AI: The Long Road to Now. The collaboration section lists Collective AI Tools separately. The portfolio does not include private product source code.
 
 ## Implementation
+
+The `stromatlas/` directory contains the static StromAtlas release. The source repository owns its application, feed and tests. New readings load independently of portfolio releases.
 
 - `index.html` and `design.css`: Single-page main portfolio and interactive project filters.
 - `case-study.css` and `projects/*/index.html`: Dedicated accessible, source-grounded technical case studies.

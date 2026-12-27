@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-27",
   "purpose": "Public information about Hillol’s work in business applications and IT service management, his education and his independent projects.",
   "publicOnly": true,
   "identity": {
@@ -381,6 +381,25 @@
     }
   ],
   "projects": [
+    {
+      "id": "stromatlas",
+      "name": "StromAtlas",
+      "category": "Energy data visualization",
+      "url": "https://hillol.de/stromatlas/",
+      "description": "An interactive map of German electricity generation, demand and physical flows across 11 borders. Visitors can replay 24 hours, compare quarter-hour readings and explore offshore wind farms in German or English.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Canvas",
+        "Node.js",
+        "Python",
+        "NumPy",
+        "GitHub Actions"
+      ],
+      "limits": "Public readings may be delayed or revised. The domestic flow animation models an offshore wind scenario. It does not show measured line loads or actual output at individual sites.",
+      "repository": "https://github.com/hjsarker/stromatlas",
+      "caseStudy": "https://hillol.de/projects/stromatlas/"
+    },
     {
       "id": "powerpulse",
       "name": "Germany Power Pulse",

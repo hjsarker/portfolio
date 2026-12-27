@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StromAtlas Case Study | Hillol Sarker Jogesh</title>
+<meta name="description" content="How I matched public electricity readings to a map of Germany and kept offshore wind scenarios separate from reported cross-border flows.">
+<link rel="canonical" href="https://hillol.de/projects/stromatlas/">
+<link rel="stylesheet" href="../../case-study.css?v=20261212-coast">
+<meta property="og:type" content="article"><meta property="og:title" content="StromAtlas | Technical case study">
+<meta property="og:description" content="A public map of Germany’s electricity system with a 24-hour replay.">
+<meta property="og:url" content="https://hillol.de/projects/stromatlas/">
+<meta property="og:image" content="https://hillol.de/stromatlas/share.jpg"><meta property="og:image:alt" content="StromAtlas electricity market dashboard"><meta name="twitter:card" content="summary_large_image">
+</head><body>
+<a class="skip-link" href="#case-main">Skip to article</a>
+<header class="page-header"><div class="wrap"><a href="../../" class="brand">hillol<span>.de</span></a><nav class="header-links" aria-label="Page navigation"><a href="../../#work">All projects</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a></nav></div></header>
+<section class="case-hero" aria-labelledby="case-title"><div class="wrap">
+  <div class="case-introduction">
+    <p class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../../#work">Projects</a> / StromAtlas</p>
+    <p class="eyebrow">Electricity systems · Data engineering</p>
+    <h1 id="case-title">StromAtlas</h1>
+    <p class="hero-intro">I built an interactive map to follow a day on Germany’s grid. You can compare wind generation with demand and see when electricity starts flowing in the opposite direction at a border.</p>
+    <div class="hero-actions"><a class="button button-primary" href="../../stromatlas/">Open map ↗</a><a class="button button-outline" href="https://github.com/hjsarker/stromatlas" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+    <div class="stats" aria-label="Project facts">
+      <div class="stat"><strong>11</strong><span>Border balances</span></div>
+      <div class="stat"><strong>96</strong><span>Intervals per replay</span></div>
+      <div class="stat"><strong>1,035</strong><span>Mapped AC lines</span></div>
+    </div>
+  </div>
+  <figure class="image-panel"><a href="../../stromatlas/"><img src="../../stromatlas/share.jpg" width="1200" height="630" alt="StromAtlas map of transmission lines in Germany" fetchpriority="high"></a><figcaption>The network is drawn from OpenStreetMap data processed by PyPSA-Eur. Open the map to explore the latest readings.</figcaption></figure>
+</div></section>
+<main class="wrap case-layout" id="case-main"><article>
+<section class="case-section" id="problem"><div class="section-label">01 / Data quality</div><h2>Which quarter hour are we looking at?</h2>
+<p>Grid demand, generation and physical exchange arrive at different times. Showing the newest number from every feed would put different parts of the day on one map.</p>
+<p>I aligned the readings by their UTC start time and chose the most recent shared interval. If the border feed falls more than three hours behind, the national view advances and the arrows disappear. Visitors can see the reporting time in Berlin local time.</p></section>
+<section class="case-section" id="checks"><div class="section-label">02 / Validation</div><h2>Checking the units against a second feed</h2>
+<p>SMARD publishes energy in MWh for each quarter hour. The map shows average power, so I multiply those values by four before comparing them with the MW readings from Fraunhofer ISE.</p>
+<p>On 27 December 2026, the largest difference across a sample of 96 overlapping offshore wind readings was 0.06 MW. That gave me a check on the conversion and the timestamps. The publishers can share underlying measurements, so agreement alone cannot establish the accuracy of the meters.</p>
+<p>When the solar feed had a gap, I kept the other readings visible and withheld the generation total. A missing reading should never turn into a reported zero.</p>
+<p><a href="https://github.com/hjsarker/stromatlas/blob/main/tests/feed.test.mjs">Review the data tests ↗</a></p></section>
+<section class="case-section" id="model"><div class="section-label">03 / Network model</div><h2>What do the moving dots represent?</h2>
+<p>The border arrows follow physical exchanges reported for each country. The mint dots inside Germany answer a narrower question. How might offshore generation spread across the network if demand were evenly distributed?</p>
+<p>I used Python and NumPy to solve two linear power flow scenarios on a connected network of 695 nodes. The browser scales the results with offshore totals from the TenneT and 50Hertz control areas. Visitors can turn the model off and keep the border readings.</p>
+<p>Plant profiles show rated capacity. Turbine animation is illustrative. The model cannot identify constraints, predict dispatch or measure individual line loading.</p>
+<p><a href="../../stromatlas/?view=offshore&amp;plant=Nordergr%C3%BCnde">Explore Nordergründe ↗</a> · <a href="https://github.com/hjsarker/stromatlas/blob/main/SOURCES.md">Model and data sources ↗</a></p></section>
+<section class="case-section" id="operation"><div class="section-label">04 / Operation</div><h2>Keeping the map available</h2>
+<p>The React and TypeScript client draws the map locally with Canvas. A cached service checks the public feeds, and the page asks for updates every five minutes while open. During replay the time window stays fixed. The Latest control returns to the newest available reading.</p>
+<p>The browser retains a validated snapshot for service interruptions. Automated tests cover missing values, the weekly data rollover, clock changes and mobile navigation.</p>
+<div class="note">I developed StromAtlas independently using public information from Bundesnetzagentur | SMARD.de, Fraunhofer ISE | Energy-Charts.info, PyPSA-Eur, OpenStreetMap contributors and Natural Earth.</div></section>
+<div class="related"><a href="../../#work">← All projects</a><a href="../germany-power-pulse/">Germany Power Pulse →</a></div>
+</article><aside class="case-sidebar" aria-label="Case study contents"><h2>On this page</h2><nav><a href="#problem">Data quality</a><a href="#checks">Validation</a><a href="#model">Network model</a><a href="#operation">Operation</a></nav></aside></main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Hillol Sarker Jogesh</span><a href="../../privacy.html">Privacy</a><a href="../../">Return to portfolio</a></div></footer>
+</body></html>

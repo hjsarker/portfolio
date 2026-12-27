@@ -155,7 +155,8 @@ const problems=[];
       assert.equal(knowledge.status(),200);
       const safeKb=await knowledge.json();
       assert.equal(safeKb.experience.length,6);
-      assert.equal(safeKb.projects.length,8);
+      assert.equal(safeKb.projects.length,9);
+      assert.ok(safeKb.projects.some(project=>project.name==='StromAtlas'&&project.url==='https://hillol.de/stromatlas/'));
       assert.ok(safeKb.projects.some(project=>project.name==='BahnPulse'));
       assert.ok(safeKb.projects.some(project=>project.name==='OpsLens'&&project.url==='https://opslens-hjsarkers-projects.vercel.app/'));
       assert.equal(safeKb.identity.publicContact.email,'hjsarker@gmail.com');
@@ -245,7 +246,7 @@ const problems=[];
       assert.equal(await page.locator('.vh-head .vh-brand-photo').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px',
         'Chat header portrait has no white border ring');
 
-      assert.equal(await page.locator('#project-grid .project-link-case').count(),3,'One case study per featured project');
+      assert.equal(await page.locator('#project-grid .project-link-case').count(),4,'Four technical case studies');
       assert.equal(await page.locator('#work .project-disclaimer,#work .real-preview-chip').count(),0);
       assert.ok(await page.locator('#project-grid .project-card:visible .project-links').evaluateAll(rows=>rows.every(row=>{
         const actions=[...row.querySelectorAll('a')].map(link=>link.getBoundingClientRect());
@@ -256,6 +257,7 @@ const problems=[];
         assert.equal(await page.locator('.filters').evaluate(el=>getComputedStyle(el).display),'grid','Filters wrap in two-column mobile grid');
       }
       for(const [path,heading] of [
+        ['projects/stromatlas/','StromAtlas'],
         ['projects/opslens/','OpsLens'],
         ['projects/germany-power-pulse/','Germany'],
         ['projects/hiredraftai/','HireDraftAI']
@@ -289,14 +291,16 @@ const problems=[];
           assert.equal(await fallback.isHidden(),true,'Cover illustration clears after the screenshot loads');
         }
       }
-      assert.equal(visual.cards,7,'Keep all seven project cards in the DOM');
+      assert.equal(visual.cards,8,'Keep all eight project cards in the DOM');
       assert.equal(await page.locator('.project-card:visible').count(),3,'Initially show three featured projects');
+      assert.ok(await page.locator('#p-stromatlas').isVisible(),'StromAtlas is featured');
+      assert.equal(await page.locator('a[aria-label="Open StromAtlas map"]').getAttribute('href'),'./stromatlas/');
       const showMore=page.locator('#projects-show-more');
       assert.equal(await showMore.isVisible(),true,'Show more button is visible');
       assert.equal(await showMore.getAttribute('aria-expanded'),'false');
-      assert.match(await showMore.innerText(),/Show 4 more projects/);
+      assert.match(await showMore.innerText(),/Show 5 more projects/);
       await showMore.click();
-      assert.equal(await page.locator('.project-card:visible').count(),7,'Expand to seven projects');
+      assert.equal(await page.locator('.project-card:visible').count(),8,'Expand to eight projects');
       assert.equal(await showMore.getAttribute('aria-expanded'),'true');
       assert.match(await showMore.innerText(),/Show fewer projects/);
       await showMore.click();
@@ -310,7 +314,7 @@ const problems=[];
       assert.equal(await page.locator('[aria-labelledby="p-hiredraft"] a[href="https://hiredraftai.hillol.de/"]').count(),1);
 
       assert.deepEqual(await page.locator('.project-grid .project-card h3').allTextContents(),[
-        'OpsLens','Germany Power Pulse','HireDraftAI','Auto Pulse','BahnPulse','Cosmic Atlas','AI: The Long Road to Now'
+        'StromAtlas','OpsLens','Germany Power Pulse','HireDraftAI','Auto Pulse','BahnPulse','Cosmic Atlas','AI: The Long Road to Now'
       ],'Featured project order');
       assert.equal(await page.locator('.project-collaboration h3').innerText(),'Collective AI Tools');
       assert.equal(await page.locator('.filter[data-filter="collab"]').count(),0,'Collaboration moved out of the featured grid');
@@ -318,7 +322,7 @@ const problems=[];
       assert.equal(await page.locator('.profile-field').innerText(),'Business Applications & IT Service Management');
       assert.match(await page.locator('.profile-summary').innerText(),/RWE Renewables/);
       await page.locator('.filter[data-filter="data"]').click();
-      assert.equal(await page.locator('.project-card:visible').count(),4,'Data filter includes BahnPulse and OpsLens');
+      assert.equal(await page.locator('.project-card:visible').count(),5,'Data filter includes StromAtlas, BahnPulse and OpsLens');
       assert.equal(await showMore.isVisible(),false,'Category filters show every match immediately');
       await page.locator('.filter[data-filter="all"]').click();
       assert.equal(await page.locator('.project-card:visible').count(),3,'All filter restores the featured projects');
@@ -433,14 +437,14 @@ const problems=[];
       await page.waitForFunction(length=>parseFloat(document.querySelector('.timeline').style.getPropertyValue('--timeline-offset'))===length,trackLength);
       await scrollToPosition(-20);
       await page.waitForFunction(()=>parseFloat(document.querySelector('.timeline').style.getPropertyValue('--timeline-offset'))===0);
-      console.log('PASSED '+size.name+': seven selected projects, eight KB projects, six timeline jobs, HRC-only interactive walkthrough and scroll marker');
+      console.log('PASSED '+size.name+': eight selected projects, eight KB projects, six timeline jobs, HRC-only interactive walkthrough and scroll marker');
       await context.close();
     }
     // Screen-width coverage outside the detailed desktop/390px interaction scenarios.
     for(const width of [320,360,375,390,430,620,768,901,921,961,1180]){
       const probe=await browser.newPage({viewport:{width,height:width===320?568:840},reducedMotion:'reduce'});
       try{
-        for(const path of ['','projects/opslens/','projects/germany-power-pulse/','projects/hiredraftai/']){
+        for(const path of ['','projects/stromatlas/','projects/opslens/','projects/germany-power-pulse/','projects/hiredraftai/']){
           await probe.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});
           const metrics=await probe.evaluate(()=>({
             width:document.documentElement.clientWidth,
