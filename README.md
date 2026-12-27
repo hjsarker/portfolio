@@ -23,7 +23,7 @@ StromAtlas, Germany Power Pulse, Auto Pulse, OpsLens, HireDraftAI, BahnPulse, Co
 
 ## Implementation
 
-The `stromatlas/` directory contains the static StromAtlas release. The source repository owns its application, feed and tests. New readings load independently of portfolio releases.
+The `stromatlas/` directory contains the static StromAtlas release. The source repository contains the app, feeds and tests. Grid data, the wind register and modelled weather update independently of portfolio releases. [Compare offshore wind and prices](https://hillol.de/stromatlas/?view=market).
 
 - `index.html` and `design.css`: Single-page main portfolio and interactive project filters.
 - `case-study.css` and `projects/*/index.html`: Dedicated accessible, source-grounded technical case studies.

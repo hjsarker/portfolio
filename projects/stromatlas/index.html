@@ -6,9 +6,9 @@
 <link rel="canonical" href="https://hillol.de/projects/stromatlas/">
 <link rel="stylesheet" href="../../case-study.css?v=20261212-coast">
 <meta property="og:type" content="article"><meta property="og:title" content="StromAtlas | Technical case study">
-<meta property="og:description" content="A public map of Germany’s electricity system with a 24-hour replay.">
+<meta property="og:description" content="A week of German grid data, offshore generation and electricity prices in 15-minute steps.">
 <meta property="og:url" content="https://hillol.de/projects/stromatlas/">
-<meta property="og:image" content="https://hillol.de/stromatlas/share.jpg"><meta property="og:image:alt" content="StromAtlas electricity market dashboard"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://hillol.de/stromatlas/share.jpg"><meta property="og:image:alt" content="StromAtlas map of the German transmission grid"><meta name="twitter:card" content="summary_large_image">
 </head><body>
 <a class="skip-link" href="#case-main">Skip to article</a>
 <header class="page-header"><div class="wrap"><a href="../../" class="brand">hillol<span>.de</span></a><nav class="header-links" aria-label="Page navigation"><a href="../../#work">All projects</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a></nav></div></header>
@@ -17,7 +17,7 @@
     <p class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../../#work">Projects</a> / StromAtlas</p>
     <p class="eyebrow">Electricity systems · Data engineering</p>
     <h1 id="case-title">StromAtlas</h1>
-    <p class="hero-intro">I built an interactive map to follow a day on Germany’s grid. You can compare wind generation with demand and see when electricity starts flowing in the opposite direction at a border.</p>
+    <p class="hero-intro">What happens to electricity prices when offshore wind generation peaks? I built a map that pairs Germany’s electricity generation with day-ahead prices and tracks exchanges across 11 borders.</p>
     <div class="hero-actions"><a class="button button-primary" href="../../stromatlas/">Open map ↗</a><a class="button button-outline" href="https://github.com/hjsarker/stromatlas" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
     <div class="stats" aria-label="Project facts">
       <div class="stat"><strong>11</strong><span>Border balances</span></div>
@@ -34,18 +34,23 @@
 <section class="case-section" id="checks"><div class="section-label">02 / Validation</div><h2>Checking the units against a second feed</h2>
 <p>SMARD publishes energy in MWh for each quarter hour. The map shows average power, so I multiply those values by four before comparing them with the MW readings from Fraunhofer ISE.</p>
 <p>On 27 December 2026, the largest difference across a sample of 96 overlapping offshore wind readings was 0.06 MW. That gave me a check on the conversion and the timestamps. The publishers can share underlying measurements, so agreement alone cannot establish the accuracy of the meters.</p>
-<p>When the solar feed had a gap, I kept the other readings visible and withheld the generation total. A missing reading should never turn into a reported zero.</p>
+<p>When the solar feed had a gap, I kept the other readings visible. The map shows a labelled solar forecast and leaves the generation total blank until all the reported values are available.</p>
 <p><a href="https://github.com/hjsarker/stromatlas/blob/main/tests/feed.test.mjs">Review the data tests ↗</a></p></section>
 <section class="case-section" id="model"><div class="section-label">03 / Network model</div><h2>What do the moving dots represent?</h2>
 <p>The border arrows follow physical exchanges reported for each country. The mint dots inside Germany answer a narrower question. How might offshore generation spread across the network if demand were evenly distributed?</p>
 <p>I used Python and NumPy to solve two linear power flow scenarios on a connected network of 695 nodes. The browser scales the results with offshore totals from the TenneT and 50Hertz control areas. Visitors can turn the model off and keep the border readings.</p>
-<p>Plant profiles show rated capacity. Turbine animation is illustrative. The model cannot identify constraints, predict dispatch or measure individual line loading.</p>
+<p>The model cannot identify constraints, predict dispatch or measure individual line loading. You can switch off the animation and inspect the underlying transmission network by voltage.</p>
 <p><a href="../../stromatlas/?view=offshore&amp;plant=Nordergr%C3%BCnde">Explore Nordergründe ↗</a> · <a href="https://github.com/hjsarker/stromatlas/blob/main/SOURCES.md">Model and data sources ↗</a></p></section>
-<section class="case-section" id="operation"><div class="section-label">04 / Operation</div><h2>Keeping the map available</h2>
+<section class="case-section" id="market"><div class="section-label">04 / Offshore wind</div><h2>What price did offshore wind capture?</h2>
+<p>A simple average gives every quarter hour the same weight. To calculate the offshore capture price, I weighted each day-ahead price in the Germany and Luxembourg bidding zone by the energy generated offshore in Germany during that interval. When the wind picks up at cheaper hours, the capture price can fall below the average.</p>
+<p>The market view shows both prices for the selected 24 hours, alongside reported wind output and its forecast. I only calculate the capture price when all 96 intervals have both readings and total generation is positive. Visitors can download the numbers as a CSV and check the calculation.</p>
+<p>I also used the Bundesnetzagentur’s wind register to plot individual offshore turbines. The Nordergründe view shows 18 positions and the modelled wind at 100 metres near the centre of the farm. The register gives installed capacity. Individual turbine output is unavailable.</p>
+<p><a href="../../stromatlas/?view=market">Compare wind and prices ↗</a></p></section>
+<section class="case-section" id="operation"><div class="section-label">05 / Operation</div><h2>Keeping the map available</h2>
 <p>The React and TypeScript client draws the map locally with Canvas. A cached service checks the public feeds, and the page asks for updates every five minutes while open. During replay the time window stays fixed. The Latest control returns to the newest available reading.</p>
-<p>The browser retains a validated snapshot for service interruptions. Automated tests cover missing values, the weekly data rollover, clock changes and mobile navigation.</p>
-<div class="note">I developed StromAtlas independently using public information from Bundesnetzagentur | SMARD.de, Fraunhofer ISE | Energy-Charts.info, PyPSA-Eur, OpenStreetMap contributors and Natural Earth.</div></section>
+<p>I split the last seven days into 24-hour windows so each replay covers the same duration, including through clock changes. The browser retains the last valid readings. GitHub Actions refreshes an independent backup twice a day and checks the wind register weekly.</p>
+<div class="note">I developed StromAtlas independently using public information from Bundesnetzagentur (SMARD.de and Marktstammdatenregister), Fraunhofer ISE (Energy-Charts.info), Open-Meteo, PyPSA-Eur, OpenStreetMap contributors and Natural Earth.</div></section>
 <div class="related"><a href="../../#work">← All projects</a><a href="../germany-power-pulse/">Germany Power Pulse →</a></div>
-</article><aside class="case-sidebar" aria-label="Case study contents"><h2>On this page</h2><nav><a href="#problem">Data quality</a><a href="#checks">Validation</a><a href="#model">Network model</a><a href="#operation">Operation</a></nav></aside></main>
+</article><aside class="case-sidebar" aria-label="Case study contents"><h2>On this page</h2><nav><a href="#problem">Data quality</a><a href="#checks">Validation</a><a href="#model">Network model</a><a href="#market">Offshore wind</a><a href="#operation">Operation</a></nav></aside></main>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Hillol Sarker Jogesh</span><a href="../../privacy.html">Privacy</a><a href="../../">Return to portfolio</a></div></footer>
 </body></html>

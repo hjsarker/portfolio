@@ -386,7 +386,7 @@
       "name": "StromAtlas",
       "category": "Energy data visualization",
       "url": "https://hillol.de/stromatlas/",
-      "description": "An interactive map of German electricity generation, demand and physical flows across 11 borders. Visitors can replay 24 hours, compare quarter-hour readings and explore offshore wind farms in German or English.",
+      "description": "An interactive map of German electricity generation, demand and physical flows across 11 borders. Visitors can replay seven days in 15-minute steps, compare offshore wind and day-ahead prices, download a CSV and explore wind farms in German or English.",
       "stack": [
         "React",
         "TypeScript",
@@ -396,7 +396,7 @@
         "NumPy",
         "GitHub Actions"
       ],
-      "limits": "Public readings may be delayed or revised. The domestic flow animation models an offshore wind scenario. It does not show measured line loads or actual output at individual sites.",
+      "limits": "Public readings may be delayed or revised. The domestic animation models an offshore wind scenario. Wind conditions come from a weather model. Individual site production and line loading are unavailable.",
       "repository": "https://github.com/hjsarker/stromatlas",
       "caseStudy": "https://hillol.de/projects/stromatlas/"
     },
