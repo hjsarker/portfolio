@@ -271,10 +271,10 @@ const problems=[];
         assert.equal(await visit.locator('a[href^="tel:"]').count(),0);
         const screenshot=visit.locator('.case-hero figure img');
         await screenshot.evaluate(img=>img.decode());
-        assert.ok(await screenshot.isVisible(),'Each case study opens with a real, loaded product screenshot');
+        assert.ok(await screenshot.isVisible(),'Each case study opens with a visible, loaded project image');
         await visit.close();
       }
-      for(const asset of ['opslens.png','opslens-hero.webp','power-pulse.jpg','auto-pulse.jpg','hiredraftai.jpg','bahnpulse.jpg','cosmic-atlas.jpg','ai-history.jpg']){
+      for(const asset of ['stromatlas.jpg','opslens.png','opslens-hero.webp','power-pulse.jpg','auto-pulse.jpg','hiredraftai.jpg','bahnpulse.jpg','cosmic-atlas.jpg','ai-history.jpg']){
         const response=await page.request.get('http://127.0.0.1:8765/assets/previews/'+asset);
         assert.equal(response.status(),200,'Preview asset exists: '+asset);
       }
@@ -306,7 +306,7 @@ const problems=[];
       await showMore.click();
       assert.equal(await page.locator('.project-card:visible').count(),3,'Collapse to three featured projects');
       assert.equal(await showMore.getAttribute('aria-expanded'),'false');
-      assert.equal(await page.locator('.filter[data-filter="all"] span').innerText(),'07');
+      assert.equal(await page.locator('.filter[data-filter="all"] span').innerText(),String(visual.cards).padStart(2,'0'));
       assert.equal(await page.locator('#p-opslens').count(),1);
       assert.equal(await page.locator('#p-opslens').locator('..').locator('a[href="https://opslens.hillol.de/"]').count(),1);
       assert.equal(await page.locator('#p-opslens').locator('..').locator('a[href="https://github.com/hjsarker/opslens"]').count(),1,'Published OpsLens code repository link');
